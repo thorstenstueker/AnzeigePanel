@@ -1,0 +1,36 @@
+name: Publish to GitHub Pages Maven Repository
+
+on:
+  release:
+    types: [published]        # triggers when you publish a GitHub Release
+  workflow_dispatch:          # allows manual trigger from the Actions tab
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write         # needed to push to gh-pages branch
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build and deploy to local staging
+        run: mvn --batch-mode deploy -DskipTests
+
+      # Merge new artifacts into the gh-pages branch without removing
+      # artifacts from earlier releases (clean: false).
+      - name: Publish artifacts to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: target/mvn-repo
+          clean: false
+          commit-message: "chore: publish ${{ github.ref_name }} to Maven repo"
