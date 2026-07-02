@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.thorstenstueker</groupId>
+    <artifactId>anzeige-panel</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>AnzeigePanel – TimeSeriesPanel</name>
+    <description>Scrollable, multi-channel Swing line-chart panel for streaming time-series data.</description>
+    <url>https://github.com/thorstenstueker/AnzeigePanel</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>thorstenstueker</id>
+            <name>Thorsten Stueker</name>
+            <email>tstueker@googlemail.com</email>
+            <url>https://github.com/thorstenstueker</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/thorstenstueker/AnzeigePanel.git</connection>
+        <developerConnection>scm:git:https://github.com/thorstenstueker/AnzeigePanel.git</developerConnection>
+        <url>https://github.com/thorstenstueker/AnzeigePanel</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- No external runtime dependencies – only the JDK (Swing) is needed -->
+
+    <build>
+        <plugins>
+            <!-- Attach a sources JAR so IDEs can show source while debugging -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals><goal>jar-no-fork</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Javadoc JAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.3</version>
+                <configuration>
+                    <doclint>none</doclint>
+                    <quiet>true</quiet>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals><goal>jar</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!--
+        GitHub Pages Maven Repository.
+        The deploy goal writes artifacts to target/mvn-repo/;
+        the GitHub Actions workflow pushes that directory to the gh-pages branch.
+    -->
+    <distributionManagement>
+        <repository>
+            <id>github-pages</id>
+            <url>file://${project.build.directory}/mvn-repo</url>
+        </repository>
+    </distributionManagement>
+
+</project>
